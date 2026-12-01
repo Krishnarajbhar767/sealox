@@ -115,7 +115,7 @@ export function About() {
                 order={1}
                 style={{
                   fontSize: 'clamp(2rem, 3.6vw, 2.75rem)',
-                  fontWeight: 800,
+                  fontWeight: 600,
                   color: '#111827',
                   lineHeight: 1.18,
                   letterSpacing: '-0.025em',
@@ -156,7 +156,7 @@ export function About() {
                       boxShadow: '0 2px 6px rgba(0, 0, 0, 0.03)',
                     }}
                   >
-                    <Text fw={800} c="#50B861" style={{ fontSize: '24px', lineHeight: 1 }}>
+                    <Text fw={600} c="#50B861" style={{ fontSize: '24px', lineHeight: 1 }}>
                       {stat.number}
                     </Text>
                     <Text c="#6B7280" fw={600} size="xs" mt={6} style={{ fontSize: '12px' }}>
@@ -246,7 +246,7 @@ export function About() {
                 order={2}
                 style={{
                   fontSize: 'clamp(1.6rem, 2.4vw, 2rem)',
-                  fontWeight: 800,
+                  fontWeight: 600,
                   color: '#111827',
                   letterSpacing: '-0.02em',
                   marginBottom: 16,
@@ -298,7 +298,7 @@ export function About() {
               order={2}
               style={{
                 fontSize: 'clamp(1.6rem, 2.4vw, 2rem)',
-                fontWeight: 800,
+                fontWeight: 600,
                 color: '#111827',
                 letterSpacing: '-0.02em',
                 marginBottom: 10,
@@ -392,7 +392,7 @@ export function About() {
               order={2}
               style={{
                 fontSize: 'clamp(1.6rem, 2.4vw, 2rem)',
-                fontWeight: 800,
+                fontWeight: 600,
                 color: '#111827',
                 letterSpacing: '-0.02em',
               }}
@@ -482,7 +482,7 @@ export function About() {
                 order={2}
                 style={{
                   fontSize: 'clamp(1.6rem, 2.4vw, 2rem)',
-                  fontWeight: 800,
+                  fontWeight: 600,
                   color: '#111827',
                   letterSpacing: '-0.02em',
                   marginBottom: 14,
@@ -580,7 +580,7 @@ export function About() {
                   order={2}
                   style={{
                     fontSize: 'clamp(1.35rem, 2.5vw, 1.85rem)',
-                    fontWeight: 800,
+                    fontWeight: 600,
                     letterSpacing: '-0.02em',
                     marginBottom: 10,
                     color: '#FFFFFF',

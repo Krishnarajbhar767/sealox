@@ -199,7 +199,7 @@ export function Contact() {
               order={1}
               style={{
                 fontSize: 'clamp(2rem, 3.6vw, 2.75rem)',
-                fontWeight: 800,
+                fontWeight: 600,
                 color: '#111827',
                 lineHeight: 1.18,
                 letterSpacing: '-0.025em',
@@ -228,7 +228,7 @@ export function Contact() {
               order={2}
               style={{
                 fontSize: 'clamp(1.6rem, 2.4vw, 2rem)',
-                fontWeight: 800,
+                fontWeight: 600,
                 color: '#111827',
                 letterSpacing: '-0.02em',
               }}
@@ -459,7 +459,7 @@ export function Contact() {
                   order={2}
                   style={{
                     fontSize: 'clamp(1.5rem, 2.2vw, 1.85rem)',
-                    fontWeight: 800,
+                    fontWeight: 600,
                     color: '#111827',
                     letterSpacing: '-0.02em',
                     marginBottom: 8,
@@ -808,7 +808,7 @@ export function Contact() {
               order={2}
               style={{
                 fontSize: 'clamp(1.6rem, 2.4vw, 2rem)',
-                fontWeight: 800,
+                fontWeight: 600,
                 color: '#111827',
                 letterSpacing: '-0.02em',
                 marginBottom: 10,
@@ -891,7 +891,7 @@ export function Contact() {
                   order={2}
                   style={{
                     fontSize: 'clamp(1.35rem, 2.5vw, 1.85rem)',
-                    fontWeight: 800,
+                    fontWeight: 600,
                     letterSpacing: '-0.02em',
                     marginBottom: 8,
                     color: '#FFFFFF',

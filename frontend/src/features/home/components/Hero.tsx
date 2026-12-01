@@ -37,14 +37,19 @@ const FeatureItem = ({
   title: string;
   subtitle: string;
 }) => (
-  <Group wrap="nowrap" gap="lg">
+  <Group
+    wrap="nowrap"
+    gap="xs"
+    className="p-2.5 sm:p-3 rounded-xl bg-slate-50/80 border border-slate-100 lg:p-0 lg:bg-transparent lg:border-0 lg:gap-4 transition-transform duration-200 hover:translate-x-0.5"
+  >
     <Box
-      w={64}
-      h={64}
+      w={{ base: 36, sm: 44, lg: 58 }}
+      h={{ base: 36, sm: 44, lg: 58 }}
       style={{
         borderRadius: '50%',
         backgroundColor: 'white',
-        boxShadow: '0 10px 30px rgba(0,0,0,0.06)',
+        boxShadow: '0 6px 18px rgba(0,0,0,0.06)',
+        border: '1px solid #F3F4F6',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -53,11 +58,11 @@ const FeatureItem = ({
     >
       {icon}
     </Box>
-    <Box>
-      <Text fw={700} size="lg" c="#111827" lh={1.2}>
+    <Box className="min-w-0">
+      <Text fw={600} className="text-xs sm:text-sm lg:text-base text-slate-900 leading-tight">
         {title}
       </Text>
-      <Text size="md" c="#6B7280" fw={500} mt={4}>
+      <Text className="text-[11px] sm:text-xs text-slate-500 font-medium mt-0.5 leading-snug">
         {subtitle}
       </Text>
     </Box>
@@ -74,14 +79,15 @@ const StatItem = ({
   title: string;
   subtitle: string;
 }) => (
-  <Group wrap="nowrap" gap="md">
+  <Group wrap="nowrap" gap="xs" className="lg:gap-3">
     <Box
-      w={56}
-      h={56}
+      w={{ base: 38, sm: 46 }}
+      h={{ base: 38, sm: 46 }}
       style={{
         borderRadius: '50%',
         backgroundColor: 'white',
-        boxShadow: '0 4px 20px rgba(0,0,0,0.05)',
+        boxShadow: '0 4px 14px rgba(0,0,0,0.04)',
+        border: '1px solid #F3F4F6',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -90,11 +96,11 @@ const StatItem = ({
     >
       {icon}
     </Box>
-    <Box>
-      <Text fw={700} size="md" c="#111827" lh={1.2}>
+    <Box className="min-w-0">
+      <Text fw={700} className="text-sm sm:text-base text-slate-900 leading-tight">
         {title}
       </Text>
-      <Text size="sm" c="#6B7280" fw={500} mt={2}>
+      <Text className="text-[11px] sm:text-xs text-slate-500 font-medium mt-0.5 leading-snug">
         {subtitle}
       </Text>
     </Box>
@@ -118,18 +124,16 @@ const MediaAction = ({
   const content = (
     <Group
       wrap="nowrap"
-      gap="md"
-      style={{ cursor: 'pointer', transition: 'opacity 0.2s' }}
-      onMouseEnter={(e) => (e.currentTarget.style.opacity = '0.7')}
-      onMouseLeave={(e) => (e.currentTarget.style.opacity = '1')}
+      gap="xs"
+      className="cursor-pointer transition-opacity duration-200 hover:opacity-75 p-2.5 rounded-xl bg-slate-50/70 border border-slate-100 lg:p-0 lg:bg-transparent lg:border-0 lg:gap-3"
     >
       <Box
-        w={56}
-        h={56}
+        w={{ base: 38, lg: 48 }}
+        h={{ base: 38, lg: 48 }}
         style={{
           borderRadius: '50%',
           backgroundColor: 'white',
-          border: '1px solid #50B861',
+          border: '1.5px solid #50B861',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -138,11 +142,11 @@ const MediaAction = ({
       >
         {icon}
       </Box>
-      <Box>
-        <Text fw={700} size="sm" c="#111827" lh={1.2}>
+      <Box className="min-w-0">
+        <Text fw={600} className="text-xs sm:text-sm text-slate-900 leading-tight">
           {title}
         </Text>
-        <Text size="xs" c="#6B7280" fw={500} mt={2}>
+        <Text className="text-[11px] sm:text-xs text-slate-500 font-medium mt-0.5 leading-snug">
           {subtitle}
         </Text>
       </Box>
@@ -169,23 +173,27 @@ export function Hero() {
   return (
     <Box
       component="section"
-      style={{ position: 'relative', overflow: 'hidden' }}
-      pt={{ base: 36, sm: 56, md: 80, lg: 96 }}
-      pb={{ base: 36, sm: 48 }}
+      style={{ position: 'relative', overflow: 'hidden', backgroundColor: '#ffffff' }}
+      pt={{ base: 18, sm: 32, md: 44, lg: 56 }}
+      pb={{ base: 24, sm: 36, md: 48 }}
     >
-      <Container size="xl" px={{ base: 'md', sm: 'xl' }}>
-        <Grid align="center" gap={{ base: 32, lg: 0 }}>
+      <Container size="xl" px={{ base: 'md', sm: 'xl' }} className="max-w-7xl mx-auto">
+        <Grid align="center" gap={{ base: 18, lg: 0 }}>
           {/* Left Text Box */}
-          <Grid.Col span={{ base: 12, lg: 5 }} style={{ zIndex: 2, position: 'relative' }}>
+          <Grid.Col
+            span={{ base: 12, lg: 5 }}
+            style={{ zIndex: 2, position: 'relative' }}
+            className="animate-fade-in-up"
+          >
             <Stack gap="xs">
               <Box>
                 <Text
                   c="#50B861"
                   tt="uppercase"
-                  style={{ letterSpacing: '1px' }}
+                  style={{ letterSpacing: '0.08em' }}
                   size="xs"
-                  fw={700}
-                  mb="sm"
+                  fw={600}
+                  mb={6}
                 >
                   <span>ENGINEERED TO SEAL.</span>{' '}
                   <span style={{ fontWeight: 500 }}>BUILT TO PERFORM.</span>
@@ -193,10 +201,11 @@ export function Hero() {
                 <Title
                   order={1}
                   style={{
-                    fontSize: 'clamp(2.1rem, 5.2vw, 3.3rem)',
-                    lineHeight: 1.12,
+                    fontSize: 'clamp(1.95rem, 4.8vw, 3.25rem)',
+                    lineHeight: 1.1,
                     fontWeight: 600,
                     color: '#111827',
+                    letterSpacing: '-0.025em',
                   }}
                 >
                   PRECISION
@@ -206,23 +215,59 @@ export function Hero() {
                   <span style={{ color: '#50B861' }}>PERFORMS.</span>
                 </Title>
                 <Text
-                  mt={16}
-                  size="md"
-                  c="#374151"
-                  fw={500}
-                  maw={{ base: '100%', sm: 440 }}
-                  lh={1.5}
+                  mt={{ base: 10, sm: 14 }}
+                  className="text-sm sm:text-base text-slate-600 font-normal leading-relaxed max-w-[440px]"
                 >
                   High-performance sealing solutions engineered for extreme conditions and
                   mission-critical applications.
                 </Text>
+
+                {/* Mobile Above-the-Fold CTAs (< lg) */}
+                <div className="mt-4 flex flex-col gap-2.5 lg:hidden">
+                  <Link to="/products" style={{ textDecoration: 'none' }} className="w-full">
+                    <Button
+                      variant="green"
+                      rightSection={<IconArrowRight size={18} />}
+                      className="w-full"
+                    >
+                      Explore Products
+                    </Button>
+                  </Link>
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <Link to="/products" style={{ textDecoration: 'none' }} className="w-full">
+                      <Button
+                        variant="white"
+                        leftSection={<IconSearch color="#50B861" size={16} />}
+                        className="w-full px-2 text-xs sm:text-sm"
+                        miw={0}
+                      >
+                        Seal Finder
+                      </Button>
+                    </Link>
+                    <Link to="/contact" style={{ textDecoration: 'none' }} className="w-full">
+                      <Button
+                        variant="white"
+                        leftSection={<IconHeadset color="#50B861" size={16} />}
+                        className="w-full px-2 text-xs sm:text-sm"
+                        miw={0}
+                      >
+                        Talk to Engineer
+                      </Button>
+                    </Link>
+                  </div>
+                </div>
               </Box>
             </Stack>
           </Grid.Col>
 
-          {/* Center Image */}
-          <Grid.Col span={{ base: 12, lg: 4 }} style={{ zIndex: 1, position: 'relative' }}>
+          {/* Center Image (Laptop/Desktop only; hidden on mobile/tablet for clean responsiveness) */}
+          <Grid.Col
+            span={{ base: 12, lg: 4 }}
+            visibleFrom="lg"
+            style={{ zIndex: 1, position: 'relative' }}
+          >
             <Box
+              className="animate-float-gentle"
               style={{
                 display: 'flex',
                 justifyContent: 'center',
@@ -231,107 +276,110 @@ export function Hero() {
                 pointerEvents: 'none',
               }}
             >
-              {/* Desktop Scaled View */}
-              <Box className="hidden lg:block w-full">
+              <Box className="w-full">
                 <Image
                   src="/hero_image.png"
                   alt="Sealox Precision Seals"
                   style={{
                     width: '100%',
                     objectFit: 'contain',
-                    transform: 'scale(1.85) translateX(-22%)',
+                    transform: 'scale(1.68) translateX(-14%)',
                     maxWidth: 'none',
-                  }}
-                />
-              </Box>
-              {/* Mobile / Tablet Centered View */}
-              <Box className="block lg:hidden my-2 max-w-65 sm:max-w-[320px] w-full mx-auto">
-                <Image
-                  src="/hero_image.png"
-                  alt="Sealox Precision Seals"
-                  style={{
-                    width: '100%',
-                    height: 'auto',
-                    objectFit: 'contain',
+                    mixBlendMode: 'multiply',
                   }}
                 />
               </Box>
             </Box>
           </Grid.Col>
 
-          {/* Right Features Box */}
-          <Grid.Col span={{ base: 12, lg: 3 }} style={{ zIndex: 2, position: 'relative' }}>
-            <Stack gap={18} pl={{ base: 0, lg: 20 }}>
+          {/* Right Features Box (Compact 2x2 Grid on Mobile, Vertical Stack on Laptop) */}
+          <Grid.Col
+            span={{ base: 12, lg: 3 }}
+            style={{ zIndex: 2, position: 'relative', animationDelay: '100ms' }}
+            className="animate-fade-in-up"
+          >
+            <SimpleGrid
+              cols={{ base: 2, lg: 1 }}
+              spacing={{ base: 10, sm: 12, lg: 18 }}
+              pl={{ base: 0, lg: 16 }}
+            >
               <FeatureItem
-                icon={<IconGauge color="#50B861" size={30} stroke={1.5} />}
+                icon={<IconGauge color="#50B861" size={22} stroke={1.6} />}
                 title="High Pressure"
-                subtitle="Upto 1000 Bar"
+                subtitle="Up to 1000 Bar"
               />
               <FeatureItem
-                icon={<IconThermometer color="#50B861" size={30} stroke={1.5} />}
+                icon={<IconThermometer color="#50B861" size={22} stroke={1.6} />}
                 title="Temperature"
-                subtitle="-200° C to 280° C"
+                subtitle="-200°C to 280°C"
               />
               <FeatureItem
-                icon={<IconSettings color="#50B861" size={30} stroke={1.5} />}
-                title="Premium Materials"
+                icon={<IconSettings color="#50B861" size={22} stroke={1.6} />}
+                title="Materials"
                 subtitle="Global Standard"
               />
               <FeatureItem
-                icon={<IconCpu color="#50B861" size={30} stroke={1.5} />}
-                title="Custom Solutions"
-                subtitle="Tailor Made Seals"
+                icon={<IconCpu color="#50B861" size={22} stroke={1.6} />}
+                title="Custom Seals"
+                subtitle="Tailor-Made"
               />
-            </Stack>
+            </SimpleGrid>
           </Grid.Col>
         </Grid>
 
-        {/* Bottom Actions Row */}
+        {/* Mobile Media Actions (2-column compact row on < lg) */}
+        <div className="grid grid-cols-2 gap-2.5 mt-4 lg:hidden">
+          <MediaAction
+            icon={<IconPlayerPlayFilled color="#50B861" size={16} />}
+            title="Watch Video"
+            subtitle="Manufacturing"
+          />
+          <MediaAction
+            icon={<IconFileDescription color="#50B861" size={18} stroke={1.6} />}
+            title="Catalogue"
+            subtitle="Download PDF"
+            href="/SEALOX CATALOG 2026 PRINT.pdf"
+            download="SEALOX CATALOG 2026 PRINT.pdf"
+          />
+        </div>
+
+        {/* Desktop Bottom Actions Row (lg+ only; mobile CTAs are placed above the fold) */}
         <Flex
+          visibleFrom="lg"
           justify="space-between"
-          align={{ base: 'flex-start', md: 'flex-end' }}
-          mt={{ base: 36, sm: 54, md: 80 }}
+          align="center"
+          mt={52}
           wrap="wrap"
-          gap={{ base: 24, md: 36 }}
+          gap={28}
+          className="animate-fade-in-up relative z-10"
+          style={{ animationDelay: '160ms' }}
         >
-          <Group gap="sm" wrap="wrap" w={{ base: '100%', md: 'auto' }}>
-            <Link to="/products" style={{ textDecoration: 'none' }} className="w-full sm:w-auto">
-              <Button
-                variant="green"
-                rightSection={<IconArrowRight size={18} />}
-                className="w-full sm:w-auto"
-              >
+          <Group gap="sm" wrap="wrap">
+            <Link to="/products" style={{ textDecoration: 'none' }}>
+              <Button variant="green" rightSection={<IconArrowRight size={18} />}>
                 Explore Products
               </Button>
             </Link>
-            <Link to="/products" style={{ textDecoration: 'none' }} className="w-full sm:w-auto">
-              <Button
-                variant="white"
-                leftSection={<IconSearch color="#50B861" size={18} />}
-                className="w-full sm:w-auto"
-              >
+            <Link to="/products" style={{ textDecoration: 'none' }}>
+              <Button variant="white" leftSection={<IconSearch color="#50B861" size={18} />}>
                 Seal Finder
               </Button>
             </Link>
-            <Link to="/contact" style={{ textDecoration: 'none' }} className="w-full sm:w-auto">
-              <Button
-                variant="white"
-                leftSection={<IconHeadset color="#50B861" size={18} />}
-                className="w-full sm:w-auto"
-              >
+            <Link to="/contact" style={{ textDecoration: 'none' }}>
+              <Button variant="white" leftSection={<IconHeadset color="#50B861" size={18} />}>
                 Talk to Engineer
               </Button>
             </Link>
           </Group>
 
-          <Group gap={28} wrap="wrap">
+          <Group gap={24} wrap="wrap">
             <MediaAction
-              icon={<IconPlayerPlayFilled color="#50B861" size={22} />}
+              icon={<IconPlayerPlayFilled color="#50B861" size={20} />}
               title="Watch Video"
               subtitle="Precision Manufacturing"
             />
             <MediaAction
-              icon={<IconFileDescription color="#50B861" size={22} stroke={1.5} />}
+              icon={<IconFileDescription color="#50B861" size={20} stroke={1.6} />}
               title="Download"
               subtitle="Product Catalogue"
               href="/SEALOX CATALOG 2026 PRINT.pdf"
@@ -342,47 +390,49 @@ export function Hero() {
 
         {/* Statistics Bar */}
         <Box
-          mt={{ base: 36, md: 54 }}
-          px={{ base: 16, sm: 24, lg: 36 }}
-          py={{ base: 16, lg: 20 }}
+          mt={{ base: 18, md: 32 }}
+          px={{ base: 12, sm: 24, lg: 32 }}
+          py={{ base: 14, lg: 18 }}
           w={{ base: '100%', md: 'fit-content' }}
+          className="animate-fade-in-up"
           style={{
             backgroundColor: 'white',
-            borderRadius: '8px',
+            borderRadius: '12px',
             border: '1px solid #E5E7EB',
             boxShadow: '0 4px 16px rgba(0,0,0,0.03)',
             position: 'relative',
             zIndex: 2,
+            animationDelay: '220ms',
           }}
         >
           <SimpleGrid
             cols={{ base: 2, sm: 4 }}
-            spacing={{ base: 16, sm: 28, lg: 48 }}
+            spacing={{ base: 14, sm: 24, lg: 40 }}
             style={{ alignItems: 'center' }}
           >
             <StatItem
-              icon={<IconLayoutGrid color="#50B861" size={26} stroke={1.5} />}
+              icon={<IconLayoutGrid color="#50B861" size={20} stroke={1.6} />}
               title="500+"
-              subtitle="Standard & Custom Tooling"
+              subtitle="Custom Tooling"
             />
             <StatItem
-              icon={<IconUsers color="#50B861" size={26} stroke={1.5} />}
+              icon={<IconUsers color="#50B861" size={20} stroke={1.6} />}
               title="25+"
-              subtitle="Global Export Markets"
+              subtitle="Export Markets"
             />
             <StatItem
-              icon={<IconBriefcase color="#50B861" size={26} stroke={1.5} />}
+              icon={<IconBriefcase color="#50B861" size={20} stroke={1.6} />}
               title="100%"
               subtitle="Inspection Tested"
             />
             <StatItem
               icon={
-                <Text fw={800} size="md" c="#50B861" style={{ letterSpacing: '-0.5px' }}>
+                <Text fw={700} size="xs" c="#50B861" style={{ letterSpacing: '-0.5px' }}>
                   ISO
                 </Text>
               }
               title="ISO 9001:2015"
-              subtitle="Certified Manufacturing"
+              subtitle="Certified Quality"
             />
           </SimpleGrid>
         </Box>

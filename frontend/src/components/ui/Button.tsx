@@ -8,17 +8,24 @@ type Prop = {
 } & Omit<ButtonProps, 'variant'> &
   React.ComponentPropsWithoutRef<'button'>;
 
-export default function Button({ variant, varient, children, style, ...props }: Readonly<Prop>) {
+export default function Button({
+  variant,
+  varient,
+  children,
+  style,
+  className,
+  ...props
+}: Readonly<Prop>) {
   const activeVariant = variant ?? varient ?? 'green';
   const isGreen = activeVariant === 'green';
 
   return (
     <MantineButton
+      className={`active:scale-[0.98] transition-all duration-150 select-none ${className || ''}`}
       style={{
-        borderRadius: 6,
+        borderRadius: 8,
         fontWeight: 600,
         fontSize: '14px',
-        transition: 'all 0.15s ease',
         ...(isGreen
           ? {
               backgroundColor: '#155C48',
@@ -36,7 +43,7 @@ export default function Button({ variant, varient, children, style, ...props }: 
         ...(style as Record<string, unknown>),
       }}
       miw={props.miw ?? { base: 'auto', sm: 140 }}
-      mih={props.mih ?? 42}
+      mih={props.mih ?? 44}
       {...props}
     >
       {children}

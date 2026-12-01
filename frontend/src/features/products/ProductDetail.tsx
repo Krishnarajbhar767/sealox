@@ -249,18 +249,18 @@ export function ProductDetail() {
           <Grid gap={{ base: 28, md: 36, lg: 48 }} align="start">
             {/* LEFT: E-COMMERCE PRODUCT IMAGE GALLERY */}
             <Grid.Col span={{ base: 12, md: 6, lg: 5.5 }}>
-              <Box style={{ position: 'sticky', top: 90 }}>
+              <Box className="relative md:sticky md:top-24">
                 {/* Main Image Display */}
                 <Box
                   style={{
                     backgroundColor: '#FFFFFF',
                     borderRadius: 8,
                     border: '1px solid #E5E7EB',
-                    padding: '24px',
+                    padding: '16px',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    minHeight: 360,
+                    minHeight: 260,
                     boxShadow: '0 2px 10px rgba(0, 0, 0, 0.03)',
                     position: 'relative',
                   }}
@@ -269,7 +269,7 @@ export function ProductDetail() {
                     src={activeImage}
                     alt={product.name}
                     fit="contain"
-                    h={{ base: 240, sm: 300, md: 320 }}
+                    h={{ base: 220, sm: 280, md: 320 }}
                     w="auto"
                     style={{
                       transition: 'opacity 0.2s ease',
@@ -300,7 +300,7 @@ export function ProductDetail() {
 
                 {/* Thumbnails Row */}
                 {product.images && product.images.length > 1 && (
-                  <Group gap={10} mt={14}>
+                  <Group gap={10} mt={12} wrap="nowrap" className="overflow-x-auto touch-scroll pb-2">
                     {product.images.map((imgUrl, idx) => {
                       const isSelected = selectedImageIndex === idx;
                       return (
@@ -357,7 +357,7 @@ export function ProductDetail() {
                   style={{
                     color: '#111827',
                     fontSize: 'clamp(1.4rem, 2.4vw, 1.95rem)',
-                    fontWeight: 800,
+                    fontWeight: 600,
                     letterSpacing: '-0.02em',
                     textTransform: 'uppercase',
                     marginBottom: 6,
@@ -432,30 +432,12 @@ export function ProductDetail() {
                 </Box>
 
                 {/* Primary CTA Action Buttons */}
-                <Stack gap={12}>
-                  <Group gap={14} wrap="wrap">
+                <Stack gap={10} mt="xs">
+                  <Group gap={12} wrap="wrap" className="w-full">
                     <Box
                       component="a"
                       href={`#${rfqFormId}`}
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        gap: 8,
-                        padding: '12px 24px',
-                        backgroundColor: '#155C48',
-                        color: '#FFFFFF',
-                        borderRadius: 6,
-                        fontWeight: 700,
-                        fontSize: '14px',
-                        textDecoration: 'none',
-                        boxShadow: '0 4px 14px rgba(21, 92, 72, 0.25)',
-                        transition: 'all 0.15s ease',
-                        flex: 1,
-                        minWidth: 200,
-                      }}
-                      onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = '#104637')}
-                      onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = '#155C48')}
+                      className="w-full sm:w-auto sm:flex-1 min-h-[46px] inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#155C48] hover:bg-[#104637] text-white rounded-lg font-bold text-sm shadow-md active:scale-[0.98] transition-all no-underline text-center"
                     >
                       Request Technical Quote
                       <IconChevronRight size={16} />
@@ -464,26 +446,10 @@ export function ProductDetail() {
                     <Box
                       component="a"
                       href="tel:+919664988493"
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        gap: 8,
-                        padding: '12px 20px',
-                        backgroundColor: '#FFFFFF',
-                        color: '#155C48',
-                        borderRadius: 6,
-                        fontWeight: 700,
-                        fontSize: '13.5px',
-                        textDecoration: 'none',
-                        border: '1px solid #155C48',
-                        transition: 'all 0.15s ease',
-                      }}
-                      onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = '#EEF8F0')}
-                      onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = '#FFFFFF')}
+                      className="w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center gap-2 px-5 py-3 bg-white hover:bg-emerald-50 text-[#155C48] border border-[#155C48] rounded-lg font-bold text-sm active:scale-[0.98] transition-all no-underline text-center"
                     >
                       <IconPhone size={16} color="#155C48" />
-                      Call Engineering Desk
+                      Direct Call: +91 96649 88493
                     </Box>
                   </Group>
 
@@ -527,7 +493,7 @@ export function ProductDetail() {
               order={2}
               style={{
                 fontSize: 'clamp(1.35rem, 2vw, 1.7rem)',
-                fontWeight: 800,
+                fontWeight: 600,
                 color: '#111827',
                 letterSpacing: '-0.02em',
               }}
@@ -552,7 +518,7 @@ export function ProductDetail() {
                   <IconGauge size={16} color="#50B861" />
                 </ThemeIcon>
                 <Text
-                  fw={800}
+                  fw={600}
                   c="#155C48"
                   style={{
                     fontSize: '13px',
@@ -602,7 +568,7 @@ export function ProductDetail() {
                   <IconShieldCheck size={16} color="#50B861" />
                 </ThemeIcon>
                 <Text
-                  fw={800}
+                  fw={600}
                   c="#155C48"
                   style={{
                     fontSize: '13px',
@@ -653,7 +619,7 @@ export function ProductDetail() {
                   <IconTools size={16} color="#50B861" />
                 </ThemeIcon>
                 <Text
-                  fw={800}
+                  fw={600}
                   c="#155C48"
                   style={{
                     fontSize: '13px',
@@ -745,7 +711,7 @@ export function ProductDetail() {
                   <IconBuildingFactory2 size={16} color="#50B861" />
                 </ThemeIcon>
                 <Text
-                  fw={800}
+                  fw={600}
                   c="#155C48"
                   style={{
                     fontSize: '13px',
@@ -799,7 +765,7 @@ export function ProductDetail() {
                       <IconGauge size={16} color="#50B861" />
                     </ThemeIcon>
                     <Text
-                      fw={800}
+                      fw={600}
                       c="#155C48"
                       style={{
                         fontSize: '13px',
@@ -861,7 +827,7 @@ export function ProductDetail() {
                       order={3}
                       style={{
                         fontSize: '16px',
-                        fontWeight: 800,
+                        fontWeight: 600,
                         color: '#111827',
                       }}
                     >
@@ -907,7 +873,7 @@ export function ProductDetail() {
                         color: '#FFFFFF',
                         borderRadius: 4,
                         fontSize: '12px',
-                        fontWeight: 800,
+                        fontWeight: 600,
                       }}
                     >
                       Code {comp.code}
@@ -946,7 +912,7 @@ export function ProductDetail() {
                   order={2}
                   style={{
                     fontSize: 'clamp(1.35rem, 2vw, 1.7rem)',
-                    fontWeight: 800,
+                    fontWeight: 600,
                     color: '#111827',
                     marginBottom: 6,
                   }}

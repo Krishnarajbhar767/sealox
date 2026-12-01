@@ -12,6 +12,8 @@ import {
   Stack,
   Divider,
   Collapse,
+  ActionIcon,
+  Badge,
 } from '@mantine/core';
 import {
   IconArrowRight,
@@ -20,6 +22,7 @@ import {
   IconPhone,
   IconMail,
   IconMapPin,
+  IconShieldLock,
 } from '@tabler/icons-react';
 import Button from '../ui/Button';
 import { useState } from 'react';
@@ -82,26 +85,30 @@ export function Navbar() {
   return (
     <Box
       component="header"
-      p="sm"
       bg="white"
+      className="border-b border-slate-200 sticky top-0 z-50 shadow-xs"
       style={{
-        borderBottom: '1px solid #E5E7EB',
-        position: 'sticky',
-        top: 0,
-        zIndex: 1000,
-        boxShadow: '0 4px 20px rgba(0, 0, 0, 0.03)',
+        paddingTop: 'max(8px, env(safe-area-inset-top))',
+        paddingBottom: '8px',
       }}
     >
       <Container size="xl" px={{ base: 'md', sm: 'lg' }}>
-        <Group justify="space-between" align="center" wrap="nowrap">
+        <Group justify="space-between" align="center" wrap="nowrap" h={{ base: 48, sm: 54 }}>
           {/* Brand Logo */}
-          <Link to="/" style={{ display: 'flex', alignItems: 'center' }} onClick={closeDrawer}>
+          <Link
+            to="/"
+            style={{ display: 'flex', alignItems: 'center' }}
+            onClick={closeDrawer}
+            aria-label="Sealox Home"
+            className="shrink min-w-0"
+          >
             <Image
               src="/logo.png"
               alt="Sealox Logo"
-              h={{ base: 42, sm: 50 }}
+              h={{ base: 34, sm: 44 }}
               w="auto"
               fit="contain"
+              className="max-h-[38px] object-contain"
             />
           </Link>
 
@@ -114,7 +121,7 @@ export function Navbar() {
                     ? location.pathname === '/'
                     : location.pathname.startsWith(itm.link);
 
-                const activeColor = '#50B861';
+                const activeColor = '#059669';
                 const inactiveColor = '#4B5563';
 
                 if (itm.children) {
@@ -185,35 +192,58 @@ export function Navbar() {
             </Group>
 
             <Link to="/contact" style={{ textDecoration: 'none' }}>
-              <Button varient="green">
+              <Button variant="green">
                 Contact Us <IconArrowRight size={20} />
               </Button>
             </Link>
           </Group>
 
-          {/* Mobile Hamburger Button (hidden on desktop lg+) */}
-          <Burger
-            opened={drawerOpened}
-            onClick={toggleDrawer}
-            hiddenFrom="lg"
-            size="sm"
-            color="#111827"
-            aria-label="Toggle mobile navigation menu"
-          />
+          {/* Mobile Action Controls (< 1024px) */}
+          <Group gap="xs" hiddenFrom="lg" align="center" wrap="nowrap" className="shrink-0">
+            {/* 1-Tap Quick Dial on Mobile (Min 44x44px touch area) */}
+            <ActionIcon
+              component="a"
+              href="tel:+919664988493"
+              size={40}
+              radius="md"
+              variant="light"
+              color="teal"
+              aria-label="Direct Phone Call"
+              className="active:scale-95 transition-transform"
+            >
+              <IconPhone size={18} />
+            </ActionIcon>
+
+            {/* Mobile Hamburger Button with 44x44px Touch Target */}
+            <Box
+              className="flex items-center justify-center min-w-[40px] min-h-[40px] cursor-pointer"
+              onClick={toggleDrawer}
+            >
+              <Burger
+                opened={drawerOpened}
+                onClick={toggleDrawer}
+                size="sm"
+                color="#111827"
+                aria-label="Toggle mobile navigation menu"
+              />
+            </Box>
+          </Group>
         </Group>
       </Container>
 
-      {/* Mobile Slide-over Drawer */}
+      {/* Mobile Slide-over Drawer with Locked Background Scrolling */}
       <Drawer
         opened={drawerOpened}
         onClose={closeDrawer}
         position="right"
-        size="82%"
+        size="84%"
         padding="md"
         hiddenFrom="lg"
+        lockScroll
+        withCloseButton
         title={
-          <Group gap="xs">
-            <Image src="/logo.png" alt="Sealox" h={38} w="auto" fit="contain" />
+          <Group gap="xs" align="center">
+            <Image src="/logo.png" alt="Sealox" h={34} w="auto" fit="contain" />
           </Group>
         }
         styles={{
@@ -225,11 +255,12 @@ export function Navbar() {
             display: 'flex',
             flexDirection: 'column',
             flex: 1,
-            paddingTop: 16,
+            paddingTop: 12,
+            paddingBottom: 'max(20px, env(safe-area-inset-bottom))',
           },
         }}
       >
-        <Stack gap="xs" style={{ flex: 1 }}>
+        <Stack gap="xs" style={{ flex: 1 }} className="overflow-y-auto">
           {links.map((itm) => {
             const isActive =
               itm.link === '/' ? location.pathname === '/' : location.pathname.startsWith(itm.link);
@@ -239,8 +270,10 @@ export function Navbar() {
                 <Box key={itm.link}>
                   <UnstyledButton
                     onClick={() => setMobileProductsOpen(!mobileProductsOpen)}
+                    className="active:bg-slate-100 transition-colors"
                     style={{
                       width: '100%',
+                      minHeight: 48,
                       padding: '12px 14px',
                       borderRadius: 8,
                       display: 'flex',
@@ -254,7 +287,7 @@ export function Navbar() {
                   >
                     <Text inherit>{itm.title}</Text>
                     <IconChevronDown
-                      size={16}
+                      size={18}
                       style={{
                         transform: mobileProductsOpen ? 'rotate(180deg)' : 'none',
                         transition: 'transform 0.2s ease',
@@ -264,7 +297,7 @@ export function Navbar() {
                   </UnstyledButton>
 
                   <Collapse expanded={mobileProductsOpen}>
-                    <Stack gap={4} pl={16} pt={4} pb={4}>
+                    <Stack gap={4} pl={14} pt={4} pb={4}>
                       {itm.children.map((child) => {
                         const isChildActive = location.pathname === child.link;
                         return (
@@ -273,10 +306,12 @@ export function Navbar() {
                             component={Link}
                             to={child.link}
                             onClick={closeDrawer}
+                            className="active:bg-slate-100 transition-colors"
                             style={{
-                              padding: '8px 12px',
+                              minHeight: 44,
+                              padding: '10px 14px',
                               borderRadius: 6,
-                              fontSize: '13.5px',
+                              fontSize: '14px',
                               fontWeight: isChildActive ? 600 : 500,
                               color: isChildActive ? '#50B861' : '#4B5563',
                               backgroundColor: isChildActive ? '#F0FDF4' : 'transparent',
@@ -286,7 +321,7 @@ export function Navbar() {
                             }}
                           >
                             <IconChevronRight
-                              size={13}
+                              size={14}
                               color={isChildActive ? '#50B861' : '#9CA3AF'}
                             />
                             {child.title}
@@ -305,15 +340,18 @@ export function Navbar() {
                 component={Link}
                 to={itm.link}
                 onClick={closeDrawer}
+                className="active:bg-slate-100 transition-colors"
                 style={{
                   width: '100%',
+                  minHeight: 48,
                   padding: '12px 14px',
                   borderRadius: 8,
                   fontSize: '15px',
                   fontWeight: isActive ? 600 : 500,
                   backgroundColor: isActive ? '#EEF8F0' : 'transparent',
                   color: isActive ? '#50B861' : '#1F2937',
-                  transition: 'background-color 0.15s ease',
+                  display: 'flex',
+                  alignItems: 'center',
                 }}
               >
                 {itm.title}
@@ -325,17 +363,53 @@ export function Navbar() {
             component={Link}
             to="/contact"
             onClick={closeDrawer}
+            className="active:bg-slate-100 transition-colors"
             style={{
               width: '100%',
+              minHeight: 48,
               padding: '12px 14px',
               borderRadius: 8,
               fontSize: '15px',
               fontWeight: location.pathname === '/contact' ? 600 : 500,
               backgroundColor: location.pathname === '/contact' ? '#EEF8F0' : 'transparent',
               color: location.pathname === '/contact' ? '#50B861' : '#1F2937',
+              display: 'flex',
+              alignItems: 'center',
             }}
           >
             Contact Us
+          </UnstyledButton>
+
+          {/* Quick Staff Admin Link */}
+          <UnstyledButton
+            component={Link}
+            to="/admin"
+            onClick={closeDrawer}
+            className="active:bg-slate-100 transition-colors mt-2"
+            style={{
+              width: '100%',
+              minHeight: 44,
+              padding: '10px 14px',
+              borderRadius: 8,
+              fontSize: '13px',
+              fontWeight: 500,
+              color: '#64748B',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              backgroundColor: '#F8FAFC',
+              border: '1px solid #E2E8F0',
+            }}
+          >
+            <Group gap="xs">
+              <IconShieldLock size={15} color="#64748B" />
+              <Text size="xs" fw={600} inherit>
+                Staff Admin Console
+              </Text>
+            </Group>
+            <Badge size="xs" variant="light" color="gray">
+              Auth
+            </Badge>
           </UnstyledButton>
         </Stack>
 
@@ -348,33 +422,31 @@ export function Navbar() {
             onClick={closeDrawer}
             style={{ textDecoration: 'none', display: 'block', width: '100%' }}
           >
-            <Button varient="green" style={{ width: '100%' }}>
+            <Button variant="green" style={{ width: '100%', minHeight: 48 }}>
               Request Engineering Quote <IconArrowRight size={18} />
             </Button>
           </Link>
 
-          <Stack gap={10} mt="lg">
-            <Group gap={8} wrap="nowrap">
-              <IconPhone size={15} color="#50B861" />
-              <a href="tel:+919664988493" style={{ textDecoration: 'none' }}>
-                <Text size="xs" c="#4B5563" fw={500}>
-                  +91 96649 88493
-                </Text>
+          <Stack gap={12} mt="lg">
+            <Group gap={10} wrap="nowrap" align="center">
+              <IconPhone size={16} color="#50B861" className="shrink-0" />
+              <a href="tel:+919664988493" className="no-underline text-slate-700 text-xs font-medium">
+                +91 96649 88493
               </a>
             </Group>
-            <Group gap={8} wrap="nowrap">
-              <IconMail size={15} color="#50B861" />
-              <a href="mailto:salessealox@gmail.com" style={{ textDecoration: 'none' }}>
-                <Text size="xs" c="#4B5563" fw={500} style={{ wordBreak: 'break-all' }}>
-                  salessealox@gmail.com
-                </Text>
+            <Group gap={10} wrap="nowrap" align="center">
+              <IconMail size={16} color="#50B861" className="shrink-0" />
+              <a
+                href="mailto:salessealox@gmail.com"
+                className="no-underline text-slate-700 text-xs font-medium break-all"
+              >
+                salessealox@gmail.com
               </a>
             </Group>
-            <Group gap={8} wrap="nowrap" align="flex-start">
-              <IconMapPin size={15} color="#50B861" style={{ marginTop: 2, flexShrink: 0 }} />
-              <Text size="xs" c="#6B7280" lh={1.4}>
-                Gala No. 39, Real Estate Commercial Complex, Rajosana Approach Road, Chappi,
-                Gujarat, 385210
+            <Group gap={10} wrap="nowrap" align="flex-start">
+              <IconMapPin size={16} color="#50B861" className="mt-0.5 shrink-0" />
+              <Text size="xs" c="dimmed" lh={1.4}>
+                Gala No. 39, Real Estate Commercial Complex, Rajosana Approach Road, Chappi, Gujarat, 385210
               </Text>
             </Group>
           </Stack>

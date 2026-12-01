@@ -7,7 +7,7 @@ import { ResourcesAndCta } from './components/ResourcesAndCta';
 
 export function Home() {
   return (
-    <div>
+    <div className="w-full max-w-full overflow-x-hidden min-w-0">
       <Hero />
       <Products />
       <Industries />

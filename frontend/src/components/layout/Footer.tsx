@@ -13,13 +13,13 @@ import { Link } from 'react-router-dom';
 
 export function Footer() {
   return (
-    <Box className="bg-white pt-10 md:pt-16 pb-6 md:pb-8 border-t border-gray-200">
+    <Box className="bg-white pt-8 md:pt-12 pb-24 md:pb-8 border-t border-gray-200">
       <Container size="xl" px={{ base: 'md', sm: 'xl' }}>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 mb-12 md:mb-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 sm:gap-8 mb-6 md:mb-10">
           {/* Logo & About */}
           <div className="sm:col-span-2 md:col-span-1 lg:col-span-1 pr-0 md:pr-4">
             <Link to="/" className="no-underline">
-              <Group gap="xs" className="mb-4">
+              <Group gap="xs" className="mb-3">
                 <div className="w-8 h-8 bg-sealox-green rounded flex items-center justify-center text-white font-bold">
                   S
                 </div>
@@ -33,7 +33,7 @@ export function Footer() {
                 </div>
               </Group>
             </Link>
-            <Text className="text-gray-500 text-xs leading-relaxed mb-6">
+            <Text className="text-gray-500 text-xs leading-relaxed mb-4">
               Delivering precision-engineered mechanical and elastomer sealing solutions that ensure
               zero-leakage performance in mission-critical applications.
             </Text>
@@ -45,43 +45,46 @@ export function Footer() {
             </Group>
           </div>
 
-          {/* Products */}
-          <div>
-            <Title order={4} className="text-sm font-bold text-black uppercase mb-4 tracking-wider">
-              Products
-            </Title>
-            <div className="flex flex-col gap-2">
-              <FooterLink
-                label="Close Stock Type Seal"
-                href="/products/close-stock-type-elastomer-unbalanced-seal"
-              />
-              <FooterLink
-                label="Open Type Elastomer Seal"
-                href="/products/open-type-elastomer-unbalanced-seal"
-              />
-              <FooterLink label="Mechanical Seals" href="/products" />
-              <FooterLink label="O-Rings" href="/products" />
-              <FooterLink label="Oil Seals" href="/products" />
-              <FooterLink label="Hydraulic Seals" href="/products" />
-              <FooterLink label="PTFE Seals" href="/products" />
-              <FooterLink label="Custom Engineered Seals" href="/products" />
+          {/* Products & Industries (2-column grid on mobile, separate columns on sm+) */}
+          <div className="grid grid-cols-2 gap-6 sm:contents">
+            {/* Products */}
+            <div>
+              <Title order={4} className="text-sm font-bold text-black uppercase mb-3 sm:mb-4 tracking-wider">
+                Products
+              </Title>
+              <div className="flex flex-col gap-1.5 sm:gap-2">
+                <FooterLink
+                  label="Close Stock Type Seal"
+                  href="/products/close-stock-type-elastomer-unbalanced-seal"
+                />
+                <FooterLink
+                  label="Open Type Elastomer Seal"
+                  href="/products/open-type-elastomer-unbalanced-seal"
+                />
+                <FooterLink label="Mechanical Seals" href="/products" />
+                <FooterLink label="O-Rings" href="/products" />
+                <FooterLink label="Oil Seals" href="/products" />
+                <FooterLink label="Hydraulic Seals" href="/products" />
+                <FooterLink label="PTFE Seals" href="/products" />
+                <FooterLink label="Custom Engineered Seals" href="/products" />
+              </div>
             </div>
-          </div>
 
-          {/* Industries */}
-          <div>
-            <Title order={4} className="text-sm font-bold text-black uppercase mb-4 tracking-wider">
-              Industries
-            </Title>
-            <div className="flex flex-col gap-2">
-              <FooterLink label="Chemical Processing" href="/about" />
-              <FooterLink label="Oil & Gas Refineries" href="/about" />
-              <FooterLink label="Water & Wastewater" href="/about" />
-              <FooterLink label="Pharmaceutical" href="/about" />
-              <FooterLink label="Power Generation" href="/about" />
-              <FooterLink label="Automotive" href="/about" />
-              <FooterLink label="Marine & Offshore" href="/about" />
-              <FooterLink label="Food & Beverage" href="/about" />
+            {/* Industries */}
+            <div>
+              <Title order={4} className="text-sm font-bold text-black uppercase mb-3 sm:mb-4 tracking-wider">
+                Industries
+              </Title>
+              <div className="flex flex-col gap-1.5 sm:gap-2">
+                <FooterLink label="Chemical Processing" href="/about" />
+                <FooterLink label="Oil & Gas Refineries" href="/about" />
+                <FooterLink label="Water & Wastewater" href="/about" />
+                <FooterLink label="Pharmaceutical" href="/about" />
+                <FooterLink label="Power Generation" href="/about" />
+                <FooterLink label="Automotive" href="/about" />
+                <FooterLink label="Marine & Offshore" href="/about" />
+                <FooterLink label="Food & Beverage" href="/about" />
+              </div>
             </div>
           </div>
 
