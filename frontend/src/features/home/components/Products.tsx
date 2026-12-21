@@ -1,160 +1,113 @@
-import { Box, Container, Image } from '@mantine/core';
-import { Carousel } from '@mantine/carousel';
-import { IconArrowRight, IconSparkles } from '@tabler/icons-react';
+import { IconArrowRight, IconRefresh, IconPackageOff } from '@tabler/icons-react';
 import { Link } from 'react-router-dom';
-import { useProducts } from '../../../api/productsApi';
 import { Reveal } from '../../../components/ui/Reveal';
-import '@mantine/carousel/styles.css';
-
-const defaultCategoryTiles = [
-  {
-    title: 'O-Rings & Backup Rings',
-    category: 'Elastomer Sealing',
-    description: 'Precision molded fluoroelastomer and silicone for static and dynamic containment.',
-    image: '/hero_image.png',
-    slug: 'close-stock-type-elastomer-unbalanced-seal',
-    specs: 'Max 350 Bar • -50°C to 220°C',
-  },
-  {
-    title: 'Rotary Oil Seals',
-    category: 'Shaft Protection',
-    description: 'Heavy-duty radial shaft seals preventing lubricant leakage and contaminant ingress.',
-    image: '/hero_image.png',
-    slug: 'open-type-elastomer-unbalanced-seal',
-    specs: 'Speed: 25 m/s • DIN 3760',
-  },
-  {
-    title: 'Hydraulic Piston Seals',
-    category: 'Fluid Power',
-    description: 'High-pressure polyurethane and PTFE seals for hydraulic cylinders and actuators.',
-    image: '/hero_image.png',
-    slug: 'close-stock-type-elastomer-unbalanced-seal',
-    specs: 'Up to 700 Bar • Low Friction',
-  },
-  {
-    title: 'Virgin PTFE Custom Seals',
-    category: 'Corrosive Media',
-    description: 'Chemically inert spring-energized seals for aggressive acids and solvents.',
-    image: '/hero_image.png',
-    slug: 'open-type-elastomer-unbalanced-seal',
-    specs: 'Cryogenic to 280°C • FDA Approved',
-  },
-  {
-    title: 'Cartridge Mechanical Seals',
-    category: 'Process Pumps',
-    description: 'Pre-assembled, pressure-tested single and dual cartridge units for rapid pump installation.',
-    image: '/hero_image.png',
-    slug: 'close-stock-type-elastomer-unbalanced-seal',
-    specs: 'API 682 • Plan 11/52/53 Ready',
-  },
-];
+import { useProducts } from '../../../api/productsApi';
 
 export function Products() {
-  const { products: apiProducts } = useProducts();
-
-  const displayProducts = [
-    ...apiProducts.map((p) => ({
-      title: p.name,
-      category: p.category || 'Mechanical Seal',
-      description: p.description.length > 95 ? p.description.slice(0, 92) + '...' : p.description,
-      image: p.image,
-      slug: p.slug,
-      specs: 'Standard DIN / ISO Metric & Imperial',
-    })),
-    ...defaultCategoryTiles.filter((tile) => !apiProducts.some((p) => p.slug === tile.slug)),
-  ];
+  const { products, loading, error, refetch } = useProducts();
 
   return (
-    <Box component="section" className="py-8 sm:py-14 bg-white border-b border-slate-100 overflow-hidden">
-      <Container size="xl" px={{ base: 'md', sm: 'xl' }} className="max-w-7xl mx-auto">
-        {/* Section Header */}
+    <section className="py-10 bg-white">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-10">
         <Reveal>
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 mb-5 sm:mb-8">
-            <div>
-              <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200/60 mb-2">
-                <IconSparkles size={13} />
-                <span>Catalog Showcase</span>
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-semibold text-slate-900 tracking-tight">
-                Engineered Product Range
-              </h2>
-              <p className="text-sm text-slate-600 mt-1 max-w-2xl leading-relaxed">
-                Precision-machined mechanical seals, elastomer bellows, and custom rotary sealing systems engineered to
-                DIN 24960, ISO 3069, and API 682 standards.
-              </p>
-            </div>
+          <div className="flex items-center justify-between gap-4 mb-7">
+            <h2 className="text-[18px] sm:text-[20px] font-bold tracking-[0.01em] text-[#111827]">
+              OUR <span className="text-[#50B861]">PRODUCT RANGE</span>
+            </h2>
 
             <Link
               to="/products"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-700 hover:text-emerald-800 transition-colors shrink-0 group self-start sm:self-auto"
-              style={{ textDecoration: 'none' }}
+              className="inline-flex items-center gap-2 text-[13.5px] font-medium text-[#50B861] hover:text-[#155C48] transition-colors no-underline group"
             >
-              <span>View All Models</span>
-              <IconArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+              <span>View All Products</span>
+              <IconArrowRight
+                size={16}
+                className="transition-transform group-hover:translate-x-1"
+              />
             </Link>
           </div>
         </Reveal>
 
-        {/* Products Carousel */}
-        <Reveal delay={80}>
-          <div className="w-full max-w-full overflow-hidden">
-          <Carousel
-            slideSize={{ base: '78%', xs: '60%', sm: '48%', md: '32%', lg: '25%' }}
-            slideGap={{ base: 'sm', sm: 'lg' }}
-            withControls={false}
-            styles={{
-              viewport: {
-                padding: '6px 2px 14px 2px',
-                overflow: 'hidden',
-              },
-            }}
-          >
-            {displayProducts.map((product) => (
-              <Carousel.Slide key={product.title + product.slug}>
+        {loading ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 xl:grid-cols-7 gap-3.5">
+            {Array.from({ length: 7 }).map((_, idx) => (
+              <div
+                key={idx}
+                className="rounded-[14px] border border-slate-100 p-4 animate-pulse bg-slate-50/70"
+              >
+                <div className="h-[108px] rounded-lg bg-slate-200/70 mb-3" />
+                <div className="h-3.5 bg-slate-200/70 rounded w-3/4 mb-2" />
+                <div className="h-2.5 bg-slate-200/60 rounded w-full mb-1.5" />
+                <div className="h-2.5 bg-slate-200/60 rounded w-2/3" />
+              </div>
+            ))}
+          </div>
+        ) : error ? (
+          <div className="rounded-[14px] border border-red-200 bg-red-50/70 p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p className="text-sm text-red-700 m-0">
+              Unable to load products from the backend right now. ({error})
+            </p>
+            <button
+              type="button"
+              onClick={refetch}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white border border-red-200 text-red-700 text-xs font-semibold hover:bg-red-50 transition-colors cursor-pointer"
+            >
+              <IconRefresh size={14} />
+              <span>Retry</span>
+            </button>
+          </div>
+        ) : products.length === 0 ? (
+          <div className="rounded-[14px] border border-slate-200 bg-slate-50/70 p-8 text-center">
+            <IconPackageOff size={28} className="text-slate-400 mx-auto mb-2" />
+            <p className="text-sm font-medium text-slate-700 m-0">
+              No active products available yet.
+            </p>
+            <p className="text-xs text-slate-500 mt-1 mb-0">
+              Add products in the Admin Catalog to display them here automatically.
+            </p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            {products.map((product, idx) => (
+              <Reveal key={product.slug || product.id} delay={idx * 45} className="flex">
                 <Link
                   to={`/products/${product.slug}`}
-                  className="block h-full select-none group"
-                  style={{ textDecoration: 'none' }}
+                  className="sealox-card group w-full rounded-[14px] p-4 flex flex-col justify-between no-underline"
                 >
-                  <div className="h-full flex flex-col rounded-2xl border border-slate-200/90 bg-white shadow-2xs hover:shadow-lg hover:border-emerald-500/40 transition-all duration-200 p-4 sm:p-5 cursor-pointer">
-                    {/* Image Container */}
-                    <div className="h-32 sm:h-40 rounded-xl bg-slate-50/90 border border-slate-100 flex items-center justify-center p-3 sm:p-4 overflow-hidden group-hover:bg-emerald-50/20 transition-colors">
-                      <Image
+                  <div>
+                    <div className="h-[132px] flex items-center justify-center mb-3 overflow-hidden rounded-lg bg-slate-50/80 p-2">
+                      <img
                         src={product.image}
-                        alt={product.title}
-                        className="max-h-26 sm:max-h-32 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                        alt={product.name}
+                        className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
                       />
                     </div>
 
-                    {/* Metadata Content */}
-                    <div className="flex-1 flex flex-col pt-4">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700">
+                    {product.category && (
+                      <p className="text-[10.5px] font-semibold uppercase tracking-wider text-[#50B861] mb-1">
                         {product.category}
-                      </span>
-
-                      <h3 className="text-base font-bold text-slate-900 mt-1 line-clamp-1 group-hover:text-emerald-800 transition-colors">
-                        {product.title}
-                      </h3>
-
-                      <p className="text-xs text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">
-                        {product.description}
                       </p>
+                    )}
 
-                      <div className="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600">
-                        <span className="text-[11px] font-medium text-slate-500">{product.specs}</span>
-                        <div className="w-7 h-7 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition-colors">
-                          <IconArrowRight size={13} stroke={2.5} />
-                        </div>
-                      </div>
-                    </div>
+                    <h3 className="text-[14px] font-semibold text-[#111827] group-hover:text-[#50B861] transition-colors line-clamp-2">
+                      {product.name}
+                    </h3>
+                    <p className="text-[11.5px] text-[#000000]/60 leading-[1.45] mt-1.5 line-clamp-2">
+                      {product.subtitle || product.description}
+                    </p>
+                  </div>
+
+                  <div className="flex justify-end mt-3">
+                    <span className="w-8 h-8 rounded-full border border-slate-200 text-[#50B861] flex items-center justify-center transition-all duration-300 group-hover:bg-[#50B861] group-hover:border-[#50B861] group-hover:text-white group-hover:translate-x-0.5 shadow-2xs">
+                      <IconArrowRight size={15} stroke={1.8} />
+                    </span>
                   </div>
                 </Link>
-              </Carousel.Slide>
+              </Reveal>
             ))}
-          </Carousel>
-        </div>
-        </Reveal>
-      </Container>
-    </Box>
+          </div>
+        )}
+      </div>
+    </section>
   );
 }

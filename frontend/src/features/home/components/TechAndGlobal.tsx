@@ -1,191 +1,138 @@
-import { Box, Container } from '@mantine/core';
-import {
-  IconArrowRight,
-  IconAtom,
-  IconWorld,
-  IconCheck,
-  IconShieldCheck,
-  IconPlaneDeparture,
-  IconFileCertificate,
-} from '@tabler/icons-react';
+import { useState } from 'react';
+import { IconArrowRight } from '@tabler/icons-react';
 import { Link } from 'react-router-dom';
+import { MaterialRingsIcon } from '../../../components/ui/FigmaIcons';
 import { Reveal } from '../../../components/ui/Reveal';
 
-const materialsMatrix = [
+const MATERIALS = [
   {
-    name: 'FKM / Viton® Fluoroelastomer',
-    temp: '-20°C to +220°C',
-    resistance: 'Hydrocarbons, Fuels & Concentrated Acids',
-    tag: 'Petrochemical Grade',
+    name: 'NBR',
+    tag: 'High Durability',
+    range: '-30°C to +110°C · Mineral Oils & Hydraulic Fluids',
   },
   {
-    name: 'Virgin PTFE & Carbon Filled',
-    temp: '-200°C to +260°C',
-    resistance: 'Universal Chemical Inertness & Cryogenics',
-    tag: 'Ultra-Pure / Corrosive',
+    name: 'FKM (Viton)',
+    tag: 'High Temperature',
+    range: '-20°C to +220°C · Fuels, Acids & Hydrocarbons',
   },
   {
-    name: 'Silicon Carbide (SiC) & Tungsten Carbide',
-    temp: 'Up to +350°C',
-    resistance: 'Extreme Abrasive Slurry & Cavitation (92 HRC)',
-    tag: 'Hard Face Pairing',
+    name: 'EPDM',
+    tag: 'Weather Resistant',
+    range: '-40°C to +150°C · Steam, Water & Brake Fluids',
   },
   {
-    name: 'EPDM (Ethylene Propylene)',
-    temp: '-40°C to +150°C',
-    resistance: 'Superheated Steam, Caustic CIP & Water Glycols',
-    tag: 'Boiler & Steam Service',
+    name: 'PTFE',
+    tag: 'Chemical Resistant',
+    range: '-200°C to +260°C · Universal Aggressive Chemicals',
   },
   {
-    name: 'FDA Platinum-Cured Silicone',
-    temp: '-60°C to +230°C',
-    resistance: 'Non-Toxic, Sanitary Food & Pharma Media',
-    tag: 'FDA 21 CFR Compliant',
+    name: 'PU',
+    tag: 'High Wear Resistance',
+    range: '-35°C to +100°C · Heavy Hydraulic & Abrasion Duty',
   },
   {
-    name: 'NBR Nitrile Rubber',
-    temp: '-30°C to +120°C',
-    resistance: 'Mineral Oils, Grease & Hydraulic Media',
-    tag: 'Hydraulic Standard',
+    name: 'Silicone',
+    tag: 'Food Grade',
+    range: '-55°C to +230°C · FDA / USP Class VI Sanitary',
   },
 ];
 
 export function TechAndGlobal() {
-  return (
-    <Box component="section" className="py-8 sm:py-14 bg-slate-50/60 border-b border-slate-100 overflow-hidden">
-      <Container size="xl" px={{ base: 'md', sm: 'xl' }} className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-stretch">
-          {/* Left Column: Materials Science Matrix (7 cols) */}
-          <Reveal className="lg:col-span-7 flex flex-col justify-between">
-            <div>
-              <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200/60 mb-2">
-                <IconAtom size={13} />
-                <span>Materials Engineering</span>
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-semibold text-slate-900 tracking-tight">
-                Advanced Metallurgy & Elastomer Science
-              </h2>
-              <p className="text-sm text-slate-600 mt-1.5 max-w-xl leading-relaxed">
-                Every mechanical seal performance envelope is dictated by its face metallurgy and secondary elastomer
-                chemistry. We compound and machine precision materials for extreme chemical and thermal stability.
-              </p>
+  const [activeMaterial, setActiveMaterial] = useState<string | null>(null);
+  const selectedMat = MATERIALS.find((m) => m.name === activeMaterial);
 
-              {/* Material Cards Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 mt-4 sm:mt-5">
-                {materialsMatrix.map((item) => (
-                  <div
-                    key={item.name}
-                    className="p-3 sm:p-4 rounded-xl border border-slate-200/80 bg-white shadow-2xs hover:shadow-md hover:border-emerald-500/40 transition-all duration-200 group flex flex-col justify-between"
+  return (
+    <section id="materials" className="relative bg-white border-y border-slate-100 overflow-hidden">
+      <div className="max-w-[1360px] mx-auto grid grid-cols-1 lg:grid-cols-12">
+        {/* LEFT HALF: TECHNOLOGY & MATERIAL INNOVATION */}
+        <div className="lg:col-span-6 px-4 sm:px-8 lg:px-10 py-12 bg-white">
+          <Reveal>
+            <h2 className="text-[18px] sm:text-[20px] font-bold tracking-[0.01em] text-[#111827]">
+              TECHNOLOGY &amp; MATERIAL <span className="text-[#50B861]">INNOVATION</span>
+            </h2>
+
+            <p className="text-[13.5px] text-[#000000]/75 leading-[1.6] mt-3">
+              Advanced materials. Superior performance.
+              <br />
+              Engineered for tomorrow.
+            </p>
+
+            {/* 3x2 Material Cards Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-6">
+              {MATERIALS.map((mat) => {
+                const isSelected = activeMaterial === mat.name;
+                return (
+                  <button
+                    key={mat.name}
+                    type="button"
+                    onClick={() => setActiveMaterial(isSelected ? null : mat.name)}
+                    className={`sealox-card text-left rounded-[12px] p-3.5 flex items-center gap-3 cursor-pointer transition-all ${
+                      isSelected ? 'border-[#50B861] bg-[#F3FAF5]' : ''
+                    }`}
                   >
-                    <div>
-                      <div className="flex items-center justify-between gap-2 mb-1.5">
-                        <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200/60">
-                          {item.tag}
-                        </span>
-                        <span className="text-[11px] font-medium text-slate-500">{item.temp}</span>
+                    <MaterialRingsIcon className="w-9 h-9 shrink-0" />
+                    <div className="min-w-0">
+                      <div className="text-[13.5px] font-semibold text-[#111827] truncate">
+                        {mat.name}
                       </div>
-                      <h4 className="text-sm font-semibold text-slate-900 group-hover:text-emerald-800 transition-colors">
-                        {item.name}
-                      </h4>
-                      <p className="text-xs text-slate-500 mt-1 leading-snug">
-                        {item.resistance}
-                      </p>
+                      <div className="text-[10.5px] text-[#000000]/55 mt-0.5 truncate">
+                        {mat.tag}
+                      </div>
                     </div>
-                  </div>
-                ))}
-              </div>
+                  </button>
+                );
+              })}
             </div>
 
-            <div className="pt-5">
+            {selectedMat && (
+              <div className="mt-3 px-4 py-2.5 rounded-xl bg-[#EEF8F0] border border-[#50B861]/30 text-xs text-[#155C48] font-medium animate-fade-in-up">
+                <span className="font-bold">{selectedMat.name}:</span> {selectedMat.range}
+              </div>
+            )}
+
+            <div className="mt-6">
               <Link
-                to="/products"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-emerald-700 hover:text-emerald-800 group"
-                style={{ textDecoration: 'none' }}
+                to="/products#compatibility-matrix"
+                className="sealox-card inline-flex items-center gap-3 h-[52px] px-6 rounded-[12px] text-[#50B861] text-[14px] font-medium no-underline"
               >
-                <span>Explore Seal Compatibility Guide</span>
-                <IconArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+                <span>Explore Materials</span>
+                <IconArrowRight size={16} stroke={1.8} />
               </Link>
             </div>
           </Reveal>
+        </div>
 
-          {/* Right Column: Global Export & Compliance Infrastructure (5 cols) */}
-          <Reveal delay={100} className="lg:col-span-5 flex flex-col">
-            <div className="h-full rounded-2xl border border-slate-200/90 bg-gradient-to-br from-slate-900 via-slate-900 to-slate-950 text-white p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden shadow-md">
-              {/* Subtle ambient graphic lines */}
-              <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl -z-0 pointer-events-none" />
+        {/* RIGHT HALF: GLOBAL PRESENCE */}
+        <div className="lg:col-span-6 px-4 sm:px-8 lg:px-10 py-12 bg-[#F8F9F9] relative flex flex-col justify-between overflow-hidden">
+          <Reveal delay={90} className="relative z-10">
+            <h2 className="text-[18px] sm:text-[20px] font-bold tracking-[0.01em] text-[#111827]">
+              GLOBAL <span className="text-[#50B861]">PRESENCE</span>
+            </h2>
+          </Reveal>
 
-              <div className="relative z-10">
-                <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-400 bg-emerald-950/70 px-2.5 py-1 rounded-md border border-emerald-800/60 mb-2.5">
-                  <IconWorld size={13} />
-                  <span>Global Supply & Compliance</span>
-                </div>
-                <h3 className="text-xl sm:text-2xl font-semibold text-white tracking-tight">
-                  Delivering Zero-Leakage Worldwide
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
-                  Trusted by heavy industrial operators, pump OEMs, and processing plants across 25+ countries with full
-                  traceability and express airfreight logistics.
-                </p>
+          {/* World Map + Hardhat Engineer Visual */}
+          <div className="relative my-2 flex items-center justify-center">
+            <img
+              src="/global_presence_new.jpg"
+              alt="Sealox Global Distribution Network and Engineering Leadership"
+              className="w-full h-auto max-h-[340px] object-contain rounded-[20px] mix-blend-multiply"
+            />
+          </div>
 
-                {/* Key Metric Highlights */}
-                <div className="space-y-3 mt-5">
-                  <div className="flex items-start gap-3 p-3 rounded-xl bg-slate-800/60 border border-slate-700/60">
-                    <div className="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
-                      <IconPlaneDeparture size={18} />
-                    </div>
-                    <div>
-                      <h5 className="text-sm font-bold text-white">24-48 Hour Emergency Dispatch</h5>
-                      <p className="text-xs text-slate-300 mt-0.5">
-                        Rapid air dispatch for critical plant breakdown replacements to minimize operational downtime.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3 p-3 rounded-xl bg-slate-800/60 border border-slate-700/60">
-                    <div className="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
-                      <IconFileCertificate size={18} />
-                    </div>
-                    <div>
-                      <h5 className="text-sm font-bold text-white">Full EN 10204 3.1 Traceability</h5>
-                      <p className="text-xs text-slate-300 mt-0.5">
-                        Complete raw metallurgy mill test certs, elastomer batch records, and hydro-test certificates.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3 p-3 rounded-xl bg-slate-800/60 border border-slate-700/60">
-                    <div className="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
-                      <IconShieldCheck size={18} />
-                    </div>
-                    <div>
-                      <h5 className="text-sm font-bold text-white">International Standard Compliance</h5>
-                      <p className="text-xs text-slate-300 mt-0.5">
-                        Engineered strictly to DIN 24960, ISO 3069, API 682, and FDA 21 CFR dimensional guidelines.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Action Button */}
-              <div className="pt-6 relative z-10 border-t border-slate-800 mt-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-                <Link
-                  to="/contact"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider transition-colors shadow-sm"
-                  style={{ textDecoration: 'none' }}
-                >
-                  <span>Request International Quote</span>
-                  <IconArrowRight size={15} />
-                </Link>
-                <div className="flex items-center gap-1.5 text-xs text-emerald-400 font-medium self-center">
-                  <IconCheck size={14} stroke={2.5} />
-                  <span>25+ Global Markets</span>
-                </div>
-              </div>
-            </div>
+          <Reveal delay={140} className="relative z-10 flex flex-col items-start gap-4 mt-2">
+            <p className="text-[13.5px] font-medium text-[#111827]/85 max-w-[240px] leading-[1.5]">
+              Delivering sealing solutions across the globe.
+            </p>
+            <Link
+              to="/about"
+              className="sealox-card inline-flex items-center gap-3 h-[52px] px-6 rounded-[12px] text-[#50B861] text-[14px] font-medium no-underline"
+            >
+              <span>Our Global Network</span>
+              <IconArrowRight size={16} stroke={1.8} />
+            </Link>
           </Reveal>
         </div>
-      </Container>
-    </Box>
+      </div>
+    </section>
   );
 }

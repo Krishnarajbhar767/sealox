@@ -33,41 +33,20 @@ import { Link } from 'react-router-dom';
 
 function SectionBadge({ label }: { label: string }) {
   return (
-    <Box
+    <Text
+      c="#94A3B8"
+      size="xs"
+      fw={500}
+      tt="uppercase"
+      className="font-mono-tech mb-2.5"
       style={{
-        display: 'inline-flex',
-        alignItems: 'center',
-        gap: 6,
-        padding: '4px 10px',
-        borderRadius: 4,
-        backgroundColor: '#EEF8F0',
-        border: '1px solid #D3EED9',
-        marginBottom: 12,
+        letterSpacing: '0.18em',
+        fontSize: '11px',
+        lineHeight: 1,
       }}
     >
-      <Box
-        w={5}
-        h={5}
-        style={{
-          borderRadius: '50%',
-          backgroundColor: '#50B861',
-          flexShrink: 0,
-        }}
-      />
-      <Text
-        c="#155C48"
-        size="xs"
-        fw={700}
-        tt="uppercase"
-        style={{
-          letterSpacing: '0.06em',
-          fontSize: '11px',
-          lineHeight: 1,
-        }}
-      >
-        {label}
-      </Text>
-    </Box>
+      {label}
+    </Text>
   );
 }
 
@@ -102,7 +81,7 @@ const inputStyles = {
     borderColor: '#E5E7EB',
     fontSize: '13.5px',
     '&:focus': {
-      borderColor: '#50B861',
+      borderColor: '#155C48',
     },
   },
   label: {
@@ -134,7 +113,7 @@ export function Contact() {
     setError(null);
 
     try {
-      const response = await fetch('https://formsubmit.co/ajax/salessealox@gmail.com', {
+      const response = await fetch('https://formsubmit.co/ajax/sales@sealox.com', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -165,12 +144,12 @@ export function Contact() {
       } else {
         setError(
           data.message ||
-            'Unable to submit at this time. Please email us directly at salessealox@gmail.com',
+            'Unable to submit at this time. Please email us directly at sales@sealox.com',
         );
       }
     } catch {
       setError(
-        'Network connection issue. Please contact us directly at salessealox@gmail.com or +91 96649 88493.',
+        'Network connection issue. Please contact us directly at sales@sealox.com or +91 96649 88493.',
       );
     } finally {
       setIsSubmitting(false);
@@ -284,7 +263,7 @@ export function Contact() {
                 <Text c="#6B7280" size="xs" lh={1.5} mb={14} style={{ fontSize: '12.5px' }}>
                   For RFQs, CAD models, and technical specifications:
                 </Text>
-                <a href="mailto:salessealox@gmail.com" style={{ textDecoration: 'none' }}>
+                <a href="mailto:sales@sealox.com" style={{ textDecoration: 'none' }}>
                   <Text
                     fw={700}
                     c="#50B861"
@@ -296,7 +275,7 @@ export function Contact() {
                     onMouseEnter={(e) => (e.currentTarget.style.opacity = '0.85')}
                     onMouseLeave={(e) => (e.currentTarget.style.opacity = '1')}
                   >
-                    salessealox@gmail.com
+                    sales@sealox.com
                   </Text>
                 </a>
               </Box>
@@ -494,7 +473,7 @@ export function Contact() {
                       >
                         Thank you, <strong>{formData.fullName}</strong>. Your inquiry and technical
                         parameters have been routed directly to our engineering desk at{' '}
-                        <strong>salessealox@gmail.com</strong>.
+                        <strong>sales@sealox.com</strong>.
                       </Text>
                       <Text size="xs" c="#285C31" lh={1.5} style={{ fontSize: '12px' }}>
                         Our tooling and polymer specialists will review compatibility and respond
@@ -540,7 +519,7 @@ export function Contact() {
                 ) : (
                   <form
                     onSubmit={handleSubmit}
-                    action="https://formsubmit.co/salessealox@gmail.com"
+                    action="https://formsubmit.co/sales@sealox.com"
                     method="POST"
                   >
                     {error && (
@@ -726,8 +705,8 @@ export function Contact() {
                 }}
               >
                 <Image
-                  src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&q=80&w=800&h=600"
-                  alt="Technical Consultation Session"
+                  src="/industry/power_plant.png"
+                  alt="Sealox Industrial Engineering Desk"
                   height={240}
                   fit="cover"
                 />

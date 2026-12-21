@@ -28,41 +28,20 @@ import { Link } from 'react-router-dom';
 
 function SectionBadge({ label }: Readonly<{ label: string }>) {
   return (
-    <Box
+    <Text
+      c="#94A3B8"
+      size="xs"
+      fw={500}
+      tt="uppercase"
+      className="font-mono-tech mb-2.5"
       style={{
-        display: 'inline-flex',
-        alignItems: 'center',
-        gap: 6,
-        padding: '4px 10px',
-        borderRadius: 4,
-        backgroundColor: '#EEF8F0',
-        border: '1px solid #D3EED9',
-        marginBottom: 12,
+        letterSpacing: '0.18em',
+        fontSize: '11px',
+        lineHeight: 1,
       }}
     >
-      <Box
-        w={5}
-        h={5}
-        style={{
-          borderRadius: '50%',
-          backgroundColor: '#50B861',
-          flexShrink: 0,
-        }}
-      />
-      <Text
-        c="#155C48"
-        size="xs"
-        fw={700}
-        tt="uppercase"
-        style={{
-          letterSpacing: '0.06em',
-          fontSize: '11px',
-          lineHeight: 1,
-        }}
-      >
-        {label}
-      </Text>
-    </Box>
+      {label}
+    </Text>
   );
 }
 
@@ -122,7 +101,7 @@ export function About() {
                   marginBottom: 16,
                 }}
               >
-                Pioneering Precision <span style={{ color: '#50B861' }}>Sealing Solutions</span> for
+                Pioneering Precision <span style={{ color: '#155C48' }}>Sealing Solutions</span> for
                 Critical Industries
               </Title>
 
@@ -141,10 +120,10 @@ export function About() {
               {/* Stat Pills */}
               <SimpleGrid cols={{ base: 2, sm: 4 }} spacing={14}>
                 {[
-                  { number: '100%', label: 'Quality Tested' },
-                  { number: '500+', label: 'Engineered Profiles' },
-                  { number: '1000+', label: 'Global Clients' },
-                  { number: 'ISO', label: 'Certified Quality' },
+                  { number: '100%', label: 'Inspection Tested' },
+                  { number: '500+', label: 'Custom Tooling' },
+                  { number: '25+', label: 'Export Markets' },
+                  { number: 'ISO 9001:2015', label: 'Certified Quality' },
                 ].map((stat) => (
                   <Box
                     key={stat.label}
@@ -178,7 +157,7 @@ export function About() {
                 }}
               >
                 <Image
-                  src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=800&h=600"
+                  src="/industry/oil.png"
                   alt="Sealox Advanced Facility"
                   h={{ base: 220, sm: 280, md: 360 }}
                   fit="cover"
@@ -231,7 +210,7 @@ export function About() {
                 }}
               >
                 <Image
-                  src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&q=80&w=800&h=600"
+                  src="/industry/chemical.png"
                   alt="Precision Engineering Tooling"
                   h={{ base: 220, sm: 280, md: 340 }}
                   fit="cover"
@@ -549,7 +528,7 @@ export function About() {
                 }}
               >
                 <Image
-                  src="https://images.unsplash.com/photo-1581092162384-8987c1d64718?auto=format&fit=crop&q=80&w=800&h=600"
+                  src="/industry/power_plant.png"
                   alt="Sealox Quality Inspection Laboratory"
                   h={{ base: 220, sm: 280, md: 340 }}
                   fit="cover"

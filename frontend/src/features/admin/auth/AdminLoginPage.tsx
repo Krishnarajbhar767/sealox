@@ -12,7 +12,6 @@ import {
   Stack,
   ThemeIcon,
   Group,
-  Anchor,
   Box,
 } from '@mantine/core';
 import {
@@ -80,7 +79,7 @@ export const AdminLoginPage: React.FC = () => {
           <Title order={2} c="white" fw={800} lts="0.05em" ta="center">
             SEALOX ADMIN
           </Title>
-          <Text c="slate.4" size="sm" ta="center">
+          <Text c="#CBD5E1" size="sm" ta="center">
             Industrial Mechanical Seals Catalog Management
           </Text>
         </Stack>
@@ -163,16 +162,13 @@ export const AdminLoginPage: React.FC = () => {
 
         {/* Back Link */}
         <Group justify="center" mt="xl">
-          <Anchor
-            component={Link}
+          <Link
             to="/"
-            size="xs"
-            c="slate.5"
-            className="hover:text-emerald-400 flex items-center gap-1.5 transition-colors no-underline"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-300 hover:text-emerald-400 transition-colors no-underline"
           >
             <IconArrowLeft size={14} />
-            Return to Storefront
-          </Anchor>
+            <span>Return to Storefront</span>
+          </Link>
         </Group>
       </Container>
     </Box>

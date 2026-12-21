@@ -1,158 +1,216 @@
-import { useEffect, useState } from 'react';
-import {
-  catalogProducts,
-  getProductBySlug as getStaticProductBySlug,
-  getAllProducts as getStaticAllProducts,
-  type ProductItem,
-} from '../features/products/productData';
+import { useCallback, useEffect, useState } from 'react';
+import type { ProductItem } from '../features/products/productData';
 import { API_BASE_URL, resolveImageUrl } from './apiConfig';
 
 function normalizeProductMedia(product: ProductItem): ProductItem {
+  const primaryImage = resolveImageUrl(product.image);
+  const rawImages = Array.isArray(product.images) ? product.images : [];
+  const normalizedImages = rawImages
+    .map((img) => resolveImageUrl(img))
+    .filter((img): img is string => Boolean(img));
+
   return {
     ...product,
-    image: resolveImageUrl(product.image),
-    images: Array.isArray(product.images)
-      ? product.images.map((img) => resolveImageUrl(img))
-      : [resolveImageUrl(product.image)],
+    image: primaryImage,
+    images: normalizedImages.length > 0 ? normalizedImages : [primaryImage],
   };
 }
 
-/**
- * Fetches all active catalog products from the Django REST API.
- * Falls back to static catalogProducts if backend is offline or loading fails.
- */
-export async function fetchProducts(): Promise<ProductItem[]> {
-  try {
-    const response = await fetch(`${API_BASE_URL}/`, {
-      headers: {
-        Accept: 'application/json',
-      },
-    });
+let inFlightProductsPromise: Promise<ProductItem[]> | null = null;
+let cachedProducts: { data: ProductItem[]; timestamp: number } | null = null;
+const CACHE_TTL_MS = 15_000;
 
-    if (!response.ok) {
-      throw new Error(`API error ${response.status}: ${response.statusText}`);
-    }
-
-    const data = await response.json();
-    if (Array.isArray(data) && data.length > 0) {
-      return data.map(normalizeProductMedia);
-    }
-    return catalogProducts;
-  } catch (err) {
-    console.warn(
-      '[Sealox API] Backend unavailable or offline. Falling back to static catalog baseline:',
-      err,
-    );
-    return catalogProducts;
-  }
+export function clearProductsCache(): void {
+  cachedProducts = null;
+  inFlightProductsPromise = null;
 }
 
 /**
- * Fetches a single product by slug from the Django REST API.
- * Falls back to static baseline if backend is offline or product not found.
+ * Fetches all active catalog products strictly from the Django REST API.
+ * Never falls back to hardcoded static product data.
  */
-export async function fetchProductBySlug(slug?: string): Promise<ProductItem> {
-  if (!slug) {
-    return getStaticProductBySlug();
+export async function fetchProducts(forceRefresh = false): Promise<ProductItem[]> {
+  if (!forceRefresh && cachedProducts && Date.now() - cachedProducts.timestamp < CACHE_TTL_MS) {
+    return cachedProducts.data;
+  }
+  if (!forceRefresh && inFlightProductsPromise) {
+    return inFlightProductsPromise;
   }
 
-  try {
-    const response = await fetch(`${API_BASE_URL}/${encodeURIComponent(slug)}/`, {
-      headers: {
-        Accept: 'application/json',
-      },
-    });
+  inFlightProductsPromise = (async () => {
+    try {
+      const response = await fetch(`${API_BASE_URL}/`, {
+        headers: {
+          Accept: 'application/json',
+        },
+      });
 
-    if (!response.ok) {
-      throw new Error(`API error ${response.status}: ${response.statusText}`);
+      if (!response.ok) {
+        throw new Error(`API error ${response.status}: ${response.statusText}`);
+      }
+
+      const contentType = response.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        throw new Error(`Expected JSON from ${API_BASE_URL}/, received non-JSON response.`);
+      }
+
+      const data = await response.json();
+      if (!Array.isArray(data)) {
+        throw new Error('Unexpected catalog payload format from backend.');
+      }
+
+      const normalized = data.map(normalizeProductMedia);
+      cachedProducts = { data: normalized, timestamp: Date.now() };
+      return normalized;
+    } finally {
+      inFlightProductsPromise = null;
     }
+  })();
 
-    const data: ProductItem = await response.json();
-    return normalizeProductMedia(data);
-  } catch (err) {
-    console.warn(`[Sealox API] Could not fetch ${slug} from backend. Using static fallback:`, err);
-    return getStaticProductBySlug(slug);
-  }
+  return inFlightProductsPromise;
 }
 
 /**
- * Custom React Hook for fetching the full product catalog with loading state.
+ * Fetches a single product by slug strictly from the Django REST API.
+ */
+export async function fetchProductBySlug(slug: string): Promise<ProductItem> {
+  const response = await fetch(`${API_BASE_URL}/${encodeURIComponent(slug)}/`, {
+    headers: {
+      Accept: 'application/json',
+    },
+  });
+
+  if (response.status === 404) {
+    throw new Error('Product not found.');
+  }
+
+  if (!response.ok) {
+    throw new Error(`API error ${response.status}: ${response.statusText}`);
+  }
+
+  const contentType = response.headers.get('content-type') || '';
+  if (!contentType.includes('application/json')) {
+    throw new Error(`Expected JSON from backend for product '${slug}'.`);
+  }
+
+  const data: ProductItem = await response.json();
+  return normalizeProductMedia(data);
+}
+
+/**
+ * Custom React Hook for fetching the full product catalog strictly from backend.
  */
 export function useProducts() {
-  const [products, setProducts] = useState<ProductItem[]>(getStaticAllProducts());
+  const [products, setProducts] = useState<ProductItem[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    let isMounted = true;
+  const load = useCallback(async (forceRefresh = false) => {
+    setLoading(true);
+    try {
+      const data = await fetchProducts(forceRefresh);
+      setProducts(data);
+      setError(null);
+    } catch (err) {
+      setProducts([]);
+      setError(err instanceof Error ? err.message : 'Failed to load products from backend.');
+    } finally {
+      setLoading(false);
+    }
+  }, []);
 
-    async function load() {
+  useEffect(() => {
+    let active = true;
+    (async () => {
       setLoading(true);
       try {
         const data = await fetchProducts();
-        if (isMounted) {
+        if (active) {
           setProducts(data);
           setError(null);
         }
       } catch (err) {
-        if (isMounted) {
-          console.warn('[Sealox API] Failed to fetch products from backend:', err);
-          setError('Failed to fetch from backend, showing catalog defaults.');
+        if (active) {
+          setProducts([]);
+          setError(err instanceof Error ? err.message : 'Failed to load products from backend.');
         }
       } finally {
-        if (isMounted) {
+        if (active) {
           setLoading(false);
         }
       }
-    }
-
-    load();
+    })();
 
     return () => {
-      isMounted = false;
+      active = false;
     };
   }, []);
 
-  return { products, loading, error };
+  return { products, loading, error, refetch: () => load(true) };
 }
 
 /**
- * Custom React Hook for fetching a single product by slug with loading state.
+ * Custom React Hook for fetching a single product by slug strictly from backend.
  */
 export function useProduct(slug?: string) {
-  const [product, setProduct] = useState<ProductItem>(() => getStaticProductBySlug(slug));
-  const [loading, setLoading] = useState<boolean>(true);
+  const [product, setProduct] = useState<ProductItem | null>(null);
+  const [loading, setLoading] = useState<boolean>(Boolean(slug));
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    let isMounted = true;
+  const load = useCallback(async () => {
+    if (!slug) {
+      setProduct(null);
+      setLoading(false);
+      setError(null);
+      return;
+    }
 
-    async function load() {
+    setLoading(true);
+    try {
+      const data = await fetchProductBySlug(slug);
+      setProduct(data);
+      setError(null);
+    } catch (err) {
+      setProduct(null);
+      setError(err instanceof Error ? err.message : 'Failed to load product from backend.');
+    } finally {
+      setLoading(false);
+    }
+  }, [slug]);
+
+  useEffect(() => {
+    if (!slug) {
+      setProduct(null);
+      setLoading(false);
+      setError(null);
+      return;
+    }
+
+    let active = true;
+    (async () => {
       setLoading(true);
       try {
         const data = await fetchProductBySlug(slug);
-        if (isMounted) {
+        if (active) {
           setProduct(data);
           setError(null);
         }
       } catch (err) {
-        if (isMounted) {
-          console.warn(`[Sealox API] Failed to fetch product ${slug}:`, err);
-          setError('Backend product fetch failed.');
+        if (active) {
+          setProduct(null);
+          setError(err instanceof Error ? err.message : 'Failed to load product from backend.');
         }
       } finally {
-        if (isMounted) {
+        if (active) {
           setLoading(false);
         }
       }
-    }
-
-    load();
+    })();
 
     return () => {
-      isMounted = false;
+      active = false;
     };
   }, [slug]);
 
-  return { product, loading, error };
+  return { product, loading, error, refetch: load };
 }

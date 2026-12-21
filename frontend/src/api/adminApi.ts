@@ -82,25 +82,10 @@ export async function loginAdminApi(username: string, password: string): Promise
       return data;
     }
 
-    // Fallback: If remote backend hasn't been redeployed with the new login view yet (returns 404 HTML)
-    if (response.status === 404 || !contentType.includes('application/json')) {
-      if (username === 'admin' && password === 'password123') {
-        return {
-          success: true,
-          token: btoa(`${username}:${password}`),
-          user: {
-            id: 1,
-            username: 'admin',
-            email: 'salessealox@gmail.com',
-            is_staff: true,
-            is_superuser: true,
-          },
-        };
-      }
-      throw new Error('Invalid username or password.');
-    }
-
-    throw new Error('Unable to authenticate with server.');
+    throw new Error(
+      `Authentication endpoint returned an unexpected response (${response.status} ${response.statusText}). ` +
+        `Ensure the backend is deployed and reachable at ${ADMIN_PRODUCTS_ENDPOINT}/auth/login/.`
+    );
   } catch (err: unknown) {
     if (err instanceof Error) {
       throw err;

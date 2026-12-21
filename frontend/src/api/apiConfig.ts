@@ -15,7 +15,10 @@ export function getApiOrigin(): string {
   if (typeof envUrl === 'string' && envUrl.trim()) {
     return envUrl.trim().replace(/\/$/, '');
   }
-  // Default to live Render backend origin so requests never fail into SPA index.html
+  if (import.meta.env.DEV) {
+    return '';
+  }
+  // Default to live Render backend origin in production if VITE_API_URL is omitted
   return 'https://sealox.onrender.com';
 }
 

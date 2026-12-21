@@ -2,10 +2,12 @@ import { BrowserRouter as Router, Routes, Route, Outlet } from 'react-router-dom
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { MobileBottomBar } from './components/layout/MobileBottomBar';
+import { ScrollProgress } from './components/ui/ScrollProgress';
 import { Home } from './features/home/Home';
 import { About } from './features/about/About';
 import { Contact } from './features/contact/Contact';
 import { ProductDetail } from './features/products/ProductDetail';
+import { ProductCatalog } from './features/products/ProductCatalog';
 import { AdminDashboard } from './features/admin/AdminDashboard';
 import { ProductEditor } from './features/admin/ProductEditor';
 import { AdminLoginPage } from './features/admin/auth/AdminLoginPage';
@@ -14,6 +16,7 @@ import './App.css';
 
 const PublicLayout = () => (
   <div className="min-h-screen w-full max-w-full overflow-x-hidden min-w-0 bg-white font-sans text-gray-900 flex flex-col">
+    <ScrollProgress />
     <Navbar />
     <main className="grow w-full max-w-full overflow-x-hidden min-w-0">
       <Outlet />
@@ -44,6 +47,7 @@ function App() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/products" element={<ProductDetail />} />
           <Route path="/products/:slug" element={<ProductDetail />} />
+          <Route path="/catalog" element={<ProductCatalog />} />
         </Route>
       </Routes>
     </Router>

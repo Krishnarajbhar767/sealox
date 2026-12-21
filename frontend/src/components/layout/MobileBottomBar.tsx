@@ -53,14 +53,14 @@ export const MobileBottomBar: React.FC = () => {
         {navItems.map((item) => {
           const Icon = item.icon;
           const activeClasses = item.isActive
-            ? 'text-emerald-700 font-semibold'
+            ? 'text-[#155C48] font-semibold'
             : 'text-slate-500 hover:text-slate-800 font-medium';
 
           const content = (
             <div className="flex flex-col items-center justify-center py-1 px-2 min-w-[64px] min-h-[44px] rounded-lg active:scale-95 transition-all">
               <div
                 className={`flex items-center justify-center w-8 h-8 rounded-full mb-0.5 transition-colors ${
-                  item.isActive ? 'bg-emerald-50 text-emerald-600' : 'text-slate-500'
+                  item.isActive ? 'bg-[#155C48]/10 text-[#155C48]' : 'text-slate-500'
                 }`}
               >
                 <Icon size={19} stroke={item.isActive ? 2.2 : 1.7} />

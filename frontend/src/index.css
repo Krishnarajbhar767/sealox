@@ -1,16 +1,31 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
 @import 'tailwindcss';
 @import '@mantine/core/styles.css';
 @import '@mantine/carousel/styles.css';
 @import '@mantine/notifications/styles.css';
 
 @theme {
-  --font-sans: 'Poppins', sans-serif;
+  --font-sans: 'Poppins', system-ui, -apple-system, sans-serif;
+  --font-display: 'Poppins', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
   --color-sealox-green: #50b861;
   --color-sealox-green-dark: #155c48;
+  --color-sealox-navy: #060d1a;
   --color-sealox-white: #ffffff;
   --color-sealox-black: #000000;
   --color-sealox-black-light: #00000099;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 :root {
@@ -20,7 +35,6 @@
   --sar: env(safe-area-inset-right, 0px);
 }
 
-/* Global Reset & Responsive Standards */
 *,
 *::before,
 *::after {
@@ -32,14 +46,14 @@ html {
   max-width: 100%;
   overflow-x: hidden;
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+  scroll-padding-top: 96px;
   -webkit-text-size-adjust: 100%;
 }
 
 body {
   font-family: var(--font-sans);
   background-color: #ffffff;
-  color: #333333;
+  color: #111827;
   width: 100%;
   max-width: 100%;
   overflow-x: hidden;
@@ -58,7 +72,6 @@ body {
   flex-direction: column;
 }
 
-/* Fluid Media Resets */
 img,
 picture,
 video,
@@ -68,14 +81,21 @@ svg {
   max-width: 100%;
 }
 
-/* Touch Friendly Utilities */
 .touch-scroll {
   -webkit-overflow-scrolling: touch;
   scroll-behavior: smooth;
   scrollbar-width: thin;
 }
 
-/* Prevent iOS Safari auto-zoom on input focus by guaranteeing 16px font-size on mobile */
+/* Hide scrollbars cleanly for carousels while preserving scroll */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 @media screen and (max-width: 768px) {
   input,
   select,
@@ -84,7 +104,6 @@ svg {
   }
 }
 
-/* Safe Area Utility Classes */
 .safe-pt {
   padding-top: max(12px, env(safe-area-inset-top));
 }
@@ -93,11 +112,72 @@ svg {
   padding-bottom: max(16px, env(safe-area-inset-bottom));
 }
 
+/* Sealox Signature Green Gradient Button with Sheen */
+.sealox-btn-gradient {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(90deg, #196b4a 0%, #50b861 100%);
+  box-shadow: 0 10px 24px -8px rgba(21, 92, 72, 0.42);
+  transition:
+    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.28s ease;
+}
+
+.sealox-btn-gradient::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sealox-btn-gradient:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px -10px rgba(80, 184, 97, 0.48);
+  filter: brightness(1.04);
+}
+
+.sealox-btn-gradient:hover::after {
+  transform: translateX(120%);
+}
+
+.sealox-btn-gradient:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Sealox Elevated Soft White Card (Figma Exact) */
+.sealox-card {
+  background: #ffffff;
+  border: 1px solid rgba(17, 24, 39, 0.06);
+  box-shadow:
+    0 10px 30px -10px rgba(0, 0, 0, 0.08),
+    0 2px 8px -2px rgba(0, 0, 0, 0.04);
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s ease;
+}
+
+.sealox-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(80, 184, 97, 0.35);
+  box-shadow:
+    0 22px 44px -14px rgba(21, 92, 72, 0.16),
+    0 6px 16px -4px rgba(0, 0, 0, 0.05);
+}
+
 /* Subtle Hardware-Accelerated Animations */
 @keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: translate3d(0, 14px, 0);
+    transform: translate3d(0, 18px, 0);
   }
   to {
     opacity: 1;
@@ -111,22 +191,86 @@ svg {
     transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translate3d(0, -6px, 0);
+    transform: translate3d(0, -7px, 0);
+  }
+}
+
+@keyframes orbitSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.18);
+    opacity: 0;
   }
 }
 
 .animate-fade-in-up {
-  animation: fadeInUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: fadeInUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .animate-float-gentle {
   animation: floatGentle 6s ease-in-out infinite;
 }
 
+.animate-float-delayed {
+  animation: floatGentle 7s ease-in-out 1.4s infinite;
+}
+
+.animate-orbit-slow {
+  animation: orbitSlow 38s linear infinite;
+}
+
+.animate-pulse-ring {
+  animation: pulseRing 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.hover-lift {
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.35s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 44px -16px rgba(21, 92, 72, 0.16);
+}
+
 @media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
   .animate-fade-in-up,
-  .animate-float-gentle {
+  .animate-float-gentle,
+  .animate-float-delayed,
+  .animate-orbit-slow,
+  .animate-pulse-ring {
     animation: none !important;
     transition: none !important;
+  }
+  .hover-lift:hover,
+  .sealox-card:hover,
+  .sealox-btn-gradient:hover {
+    transform: none !important;
   }
 }
